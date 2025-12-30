@@ -164,7 +164,8 @@ class DualResNetLightningModule(L.LightningModule):
         """
         if model_type == 'resnet3d':
             # DualResNet3D 模型配置
-            model_config['block'] = BasicBlock3D if model_config['block'] == 'basic' else Bottleneck3D
+            if isinstance(model_config['block'], str):
+                model_config['block'] = BasicBlock3D if model_config['block'] == 'basic' else Bottleneck3D
             return DualResNet3D(**model_config)
         elif model_type == 'convnext3d':
             # DualConvNeXt3D 模型配置
